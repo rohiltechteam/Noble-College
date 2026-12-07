@@ -1,0 +1,13 @@
+/* ==========================================================================
+   ACHIEVEMENTS PAGE STYLES — SCHOLASTIC EMBLEM & OFFICIAL LEDGER
+   ========================================================================== */
+
+.achievements-orbit-svg {
+  margin-top: 32px;
+  opacity: 0.45;
+  color: var(--brand-navy);
+}
+
+html[data-theme="dark"] .achievements-orbit-svg {
+  color: #F08DA9;
+}

@@ -1,0 +1,215 @@
+/* ==========================================================================
+   ADMISSIONS PAGE STYLES — FAQ ACCORDION & VERIFICATION GUIDANCE
+   ========================================================================== */
+
+.faq-grid {
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  gap: clamp(28px, 5vw, 76px);
+  align-items: start;
+}
+
+.faq-sticky {
+  position: sticky;
+  top: 100px;
+}
+
+.faq-counter {
+  font-family: var(--font-display);
+  font-size: clamp(2.6rem, 4.4vw, 4rem);
+  font-weight: 600;
+  line-height: 1;
+  color: var(--brand-navy);
+  margin-top: 22px;
+}
+
+html[data-theme="dark"] .faq-counter {
+  color: var(--accent-teal);
+}
+
+.band-navy .faq-counter,
+.band-teal .faq-counter {
+  color: #FFFFFF;
+}
+
+.faq-list {
+  border-top: 1px solid var(--neutral-line-strong);
+}
+
+.faq-item {
+  border-bottom: 1px solid var(--neutral-line);
+}
+
+.faq-btn {
+  width: 100%;
+  min-height: 52px;
+  padding: 22px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  text-align: left;
+  font-family: var(--font-display);
+  font-size: clamp(1.12rem, 1.7vw, 1.38rem);
+  font-weight: 600;
+  transition: color 0.3s ease;
+}
+
+.faq-btn:hover {
+  color: var(--brand-teal);
+}
+
+html[data-theme="dark"] .faq-btn:hover {
+  color: var(--accent-teal);
+}
+
+.faq-plus {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--neutral-line-strong);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  position: relative;
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.faq-plus::before,
+.faq-plus::after {
+  content: "";
+  position: absolute;
+  width: 11px;
+  height: 1.5px;
+  border-radius: 2px;
+  background-color: currentColor;
+  transition: transform 0.35s var(--ease-expo), opacity 0.2s ease;
+}
+
+.faq-plus::after {
+  transform: rotate(90deg);
+}
+
+.faq-btn[aria-expanded="true"] .faq-plus {
+  background-color: var(--brand-navy);
+  border-color: var(--brand-navy);
+  color: #FFFFFF;
+}
+
+.faq-btn[aria-expanded="true"] .faq-plus::after {
+  transform: rotate(0deg);
+  opacity: 0;
+}
+
+.faq-answer {
+  padding-bottom: 22px;
+  color: var(--neutral-muted);
+  line-height: 1.7;
+  max-width: 62ch;
+}
+
+/* Animated 5-Step Admission Progress Rail */
+.adm-process-wrap {
+  position: relative;
+  padding-left: clamp(22px, 3vw, 34px);
+}
+
+.adm-process-rail-bg {
+  position: absolute;
+  left: 4px;
+  top: 18px;
+  bottom: 18px;
+  width: 2.5px;
+  border-radius: var(--radius-pill);
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+.adm-process-rail-fill {
+  position: absolute;
+  left: 4px;
+  top: 18px;
+  bottom: 18px;
+  width: 2.5px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(180deg, #FFFFFF 0%, var(--accent-teal) 100%);
+  transform-origin: top center;
+  transform: scaleY(0);
+}
+
+.adm-step-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 80px 1fr;
+  gap: 20px;
+  padding: 24px 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: var(--radius-md);
+  transition: background-color 0.35s ease, padding-left 0.4s var(--ease-expo);
+}
+
+.adm-step-row::before {
+  content: "";
+  position: absolute;
+  left: calc(-1 * clamp(22px, 3vw, 34px) - 1px);
+  top: 30px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background-color: var(--brand-teal);
+  border: 2.5px solid #FFFFFF;
+  transition: transform 0.35s var(--ease-expo), background-color 0.3s ease;
+}
+
+.adm-step-row.is-step-active {
+  background-color: rgba(255, 255, 255, 0.08);
+  padding-left: 24px;
+}
+
+.adm-step-row.is-step-active::before {
+  transform: scale(1.28);
+  background-color: var(--accent-teal);
+}
+
+.adm-cta-banner {
+  position: relative;
+  overflow: hidden;
+}
+
+.adm-cta-halo {
+  position: absolute;
+  right: -120px;
+  top: -120px;
+  width: 460px;
+  height: 460px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(126, 212, 216, 0.24) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.adm-cta-banner .container {
+  position: relative;
+  z-index: 2;
+}
+
+@media (max-width: 960px) {
+  .faq-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .faq-sticky {
+    position: static;
+  }
+}
+
+@media (max-width: 640px) {
+  .adm-step-row {
+    grid-template-columns: 52px 1fr;
+    gap: 14px;
+    padding: 20px 10px;
+  }
+
+  .adm-step-row.is-step-active {
+    padding-left: 14px;
+  }
+}

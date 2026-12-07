@@ -1,0 +1,95 @@
+/* ==========================================================================
+   NOBLE COLLEGE — CENTRALIZED DESIGN TOKENS & THEME SYSTEM
+   Finalized Brand Palette: Navy Blue (#0B1D46 / #071330) & Dark Teal Green (#075B60 / #044145)
+   Light Theme: #FFFFFF / #F4F6FA | Dark Theme: #000000 / #101010
+   ========================================================================== */
+
+:root {
+  /* Core Institutional Brand Tokens */
+  --brand-navy: #0B1D46;
+  --brand-navy-deep: #071330;
+  --brand-teal: #075B60;
+  --brand-teal-deep: #044145;
+
+  /* Accessible High-Contrast Accent for Dark & Brand Surfaces */
+  --accent-teal: #7ED4D8;
+
+  /* Typography */
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-ui: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Motion & Easing */
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --theme-transition:
+    background-color 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Layout & Spacing */
+  --container-max: 1360px;
+  --nav-h: 74px;
+  --section-py: clamp(64px, 7vw, 112px);
+
+  /* Radius Scale */
+  --radius-sm: 10px;
+  --radius-btn: 12px;
+  --radius-md: 18px;
+  --radius-lg: 24px;
+  --radius-xl: 30px;
+  --radius-pill: 999px;
+}
+
+/* LIGHT THEME (#FFFFFF Main Background) */
+html[data-theme="light"] {
+  --neutral-bg: #FFFFFF;
+  --neutral-surface: #FFFFFF;
+  --neutral-surface-alt: #F4F6FA;
+  --neutral-text: #0B1D46;
+  --neutral-muted: #424854;
+  --neutral-subtle: #5D6472;
+  --neutral-line: #E5E7EB;
+  --neutral-line-strong: rgba(11, 29, 70, 0.24);
+
+  --brand-tint: rgba(11, 29, 70, 0.055);
+  --brand-teal-tint: rgba(7, 91, 96, 0.08);
+
+  --shadow-card: 0 12px 32px -14px rgba(11, 29, 70, 0.14);
+  --shadow-soft: 0 18px 42px -16px rgba(11, 29, 70, 0.16);
+  --shadow-float: 0 28px 72px -20px rgba(11, 29, 70, 0.24);
+
+  --nav-bg: rgba(11, 29, 70, 0.8);
+  --nav-bg-scrolled: rgba(7, 19, 48, 0.96);
+  --megamenu-bg: #FFFFFF;
+  --megamenu-text: #0B1D46;
+  --megamenu-muted: #424854;
+  --footer-bg: #0B1D46;
+}
+
+/* DARK THEME (#000000 Main Background) */
+html[data-theme="dark"] {
+  --neutral-bg: #000000;
+  --neutral-surface: #101010;
+  --neutral-surface-alt: #101010;
+  --neutral-text: #FFFFFF;
+  --neutral-muted: #D0D0D0;
+  --neutral-subtle: #9CA3AF;
+  --neutral-line: #292929;
+  --neutral-line-strong: rgba(255, 255, 255, 0.28);
+
+  --brand-tint: rgba(11, 29, 70, 0.45);
+  --brand-teal-tint: rgba(7, 91, 96, 0.36);
+
+  --shadow-card: 0 14px 36px -12px rgba(0, 0, 0, 0.85);
+  --shadow-soft: 0 20px 44px -14px rgba(0, 0, 0, 0.9);
+  --shadow-float: 0 32px 84px -18px rgba(0, 0, 0, 0.96);
+
+  --nav-bg: rgba(7, 19, 48, 0.78);
+  --nav-bg-scrolled: rgba(7, 19, 48, 0.96);
+  --megamenu-bg: #101010;
+  --megamenu-text: #FFFFFF;
+  --megamenu-muted: #D0D0D0;
+  --footer-bg: #071330;
+}
