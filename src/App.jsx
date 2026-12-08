@@ -7,7 +7,6 @@ import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import ScrollToTop from './components/ScrollToTop';
 import RouteLoader from './components/RouteLoader';
-import CustomCursor from './components/CustomCursor';
 
 const Home = lazy(() => import('./pages/Home'));
 const About = lazy(() => import('./pages/About'));
@@ -63,7 +62,6 @@ export default function App() {
       <ThemeProvider>
         <ToastProvider>
           <BrowserRouter>
-            <CustomCursor />
             <a href="#main-content" className="skip-link">
               Skip to Main Content
             </a>

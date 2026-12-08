@@ -71,7 +71,7 @@ export default function Infrastructure() {
           ambientNode={
             <>
               <LiquidMorphBackdrop variant="cta-teal" />
-              <WireframeOrbit size={160} className="hero-orbit-corner" accent="rgba(126, 212, 216, 0.58)" />
+              <WireframeOrbit size={160} className="hero-orbit-corner" accent="rgba(255, 255, 255, 0.35)" />
             </>
           }
         />

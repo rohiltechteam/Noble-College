@@ -78,7 +78,7 @@ export default function ResearchAchievements() {
           ambientNode={
             <>
               <AmbientParticles tone="light" density={24} />
-              <WireframeOrbit size={160} className="hero-orbit-corner" accent="rgba(126, 212, 216, 0.56)" />
+              <WireframeOrbit size={160} className="hero-orbit-corner" accent="rgba(255, 255, 255, 0.35)" />
             </>
           }
         />
@@ -107,7 +107,7 @@ export default function ResearchAchievements() {
 
             <div className="honour-list res-pillars-list">
               {ACHIEVEMENT_PILLARS.map((pillar) => (
-                <TiltCard key={pillar.idx} maxTilt={3} glowColor="rgba(11, 29, 70, 0.08)">
+                <TiltCard key={pillar.idx} maxTilt={3} glowColor="rgba(133, 0, 24, 0.08)">
                   <div className="honour-item res-pillar-item">
                     <span className="honour-idx">{pillar.idx}</span>
                     <div>

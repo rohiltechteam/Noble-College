@@ -143,7 +143,7 @@ export default function Admissions() {
                       fontFamily: 'var(--font-display)',
                       fontSize: '2.1rem',
                       fontWeight: 700,
-                      color: 'var(--accent-teal)',
+                      color: 'var(--accent-on-dark)',
                       lineHeight: 1,
                     }}
                   >

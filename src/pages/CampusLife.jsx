@@ -272,11 +272,11 @@ export default function CampusLife() {
                         insetInline: 0,
                         bottom: 0,
                         padding: '18px 22px',
-                        background: 'linear-gradient(to top, rgba(11, 29, 70, 0.92), transparent)',
+                        background: 'linear-gradient(to top, rgba(86, 0, 15, 0.92), transparent)',
                         color: '#FFFFFF',
                       }}
                     >
-                      <span style={{ display: 'block', fontSize: '0.68rem', letterSpacing: '0.14em', textTransform: 'uppercase', color: 'var(--accent-teal)', fontWeight: 800 }}>
+                      <span style={{ display: 'block', fontSize: '0.68rem', letterSpacing: '0.14em', textTransform: 'uppercase', color: 'var(--accent-on-dark)', fontWeight: 800 }}>
                         {item.kicker}
                       </span>
                       <strong style={{ fontFamily: 'var(--font-display)', fontSize: '1.25rem' }}>

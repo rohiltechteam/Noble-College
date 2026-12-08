@@ -67,7 +67,7 @@ export default function Departments() {
             caption: '3 Streams • 2 Skill Cells',
           }}
           ambientNode={
-            <WireframeOrbit size={168} className="hero-orbit-corner" accent="rgba(126, 212, 216, 0.65)" />
+            <WireframeOrbit size={168} className="hero-orbit-corner" accent="rgba(255, 255, 255, 0.35)" />
           }
         />
 

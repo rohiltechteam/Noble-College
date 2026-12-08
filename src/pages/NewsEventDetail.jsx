@@ -64,8 +64,8 @@ export default function NewsEventDetail() {
               style={{
                 padding: '18px 22px',
                 borderRadius: '14px',
-                background: 'rgba(7, 19, 48, 0.78)',
-                border: '1px solid rgba(126, 212, 216, 0.28)',
+                background: 'rgba(86, 0, 15, 0.88)',
+                border: '1px solid rgba(255, 255, 255, 0.3)',
                 backdropFilter: 'blur(12px)',
                 display: 'grid',
                 gap: '10px',
@@ -140,7 +140,7 @@ export default function NewsEventDetail() {
                   <span>Continue Reading</span>
                 </div>
                 <h2 id="related-news-title" className="editorial-h2" style={{ fontSize: 'clamp(1.6rem, 2.8vw, 2.2rem)' }}>
-                  More Campus <em style={{ fontStyle: 'italic', color: 'var(--teal-deep)' }}>Dispatches</em>
+                  More Campus <em style={{ color: 'var(--brand-primary)' }}>Dispatches</em>
                 </h2>
               </div>
 

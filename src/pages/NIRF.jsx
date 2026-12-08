@@ -29,8 +29,8 @@ export default function NIRF() {
   return (
     <PageTransition>
       <div ref={pageRef}>
-        {/* Page Hero (Royal Burgundy with Teal Geometry) */}
-        <section className="page-hero band-burgundy" aria-labelledby="nirf-page-title">
+        {/* Page Hero (Maroon Brand Band) */}
+        <section className="page-hero band-navy" aria-labelledby="nirf-page-title">
           <div className="page-hero-geo" aria-hidden="true">
             <div
               className="geo-shape"
@@ -40,7 +40,7 @@ export default function NIRF() {
                 top: 0,
                 width: '40%',
                 height: '100%',
-                background: 'linear-gradient(145deg, rgba(7, 91, 96, 0.56), rgba(11, 29, 70, 0.36))',
+                background: 'linear-gradient(145deg, rgba(86, 0, 15, 0.56), rgba(255, 255, 255, 0.14))',
                 clipPath: 'polygon(22% 0, 100% 0, 100% 100%, 0 100%)',
               }}
             />

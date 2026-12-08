@@ -48,7 +48,7 @@ export default function Modal({ isOpen, onClose, kicker = 'Noble College', title
               }}
             >
               <div>
-                <div className="eyebrow" style={{ marginBottom: '8px', color: 'var(--brand-teal)' }}>
+                <div className="eyebrow" style={{ marginBottom: '8px', color: 'var(--brand-primary)' }}>
                   {kicker}
                 </div>
                 <h2 id="modal-title" className="editorial-h2" style={{ fontSize: '1.85rem' }}>

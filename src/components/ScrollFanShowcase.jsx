@@ -324,7 +324,7 @@ export default function ScrollFanShowcase({
         <div className="scroll-fan-orbital">
           <div className="orbital-ring">
             <svg className="orbital-ring-svg" viewBox="0 0 200 200" fill="none" aria-hidden="true">
-              <circle cx="100" cy="100" r="92" stroke="#7ED4D8" strokeWidth="1" strokeDasharray="4 5" />
+              <circle cx="100" cy="100" r="92" stroke="rgba(255, 255, 255, 0.45)" strokeWidth="1" strokeDasharray="4 5" />
               <circle cx="100" cy="100" r="68" stroke="#FFFFFF" strokeWidth="0.8" opacity="0.5" />
             </svg>
 
@@ -348,7 +348,7 @@ export default function ScrollFanShowcase({
                   fontWeight: 800,
                   letterSpacing: '0.16em',
                   textTransform: 'uppercase',
-                  color: 'var(--accent-teal)',
+                  color: 'var(--accent-on-dark)',
                   marginBottom: '6px',
                 }}
               >

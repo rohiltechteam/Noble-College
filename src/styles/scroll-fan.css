@@ -2,7 +2,7 @@
    SCROLL FAN SHOWCASE — 3-STAGE GSAP PINNED CARD CHOREOGRAPHY
    Stage 1: Symmetric Fanned Deck | Stage 2: Convergence & Diagonal Cascade
    Stage 3: Radial / Orbital Focal Expansion
-   Navy Blue (#0B1D46) & Dark Teal Green (#075B60)
+   Primary Maroon (#850018 / #56000F) & Pure White (#FFFFFF)
    ========================================================================== */
 
 .scroll-fan-section {
@@ -66,10 +66,10 @@
 .fan-card-item {
   position: absolute;
   inset: 0;
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-md);
   overflow: hidden;
-  border: 2px solid rgba(255, 255, 255, 0.28);
-  background-color: var(--brand-navy-deep);
+  border: 2px solid rgba(255, 255, 255, 0.32);
+  background-color: var(--brand-deep);
   box-shadow: var(--shadow-float);
   will-change: transform, opacity;
 }
@@ -91,7 +91,7 @@
   inset-inline: 0;
   bottom: 0;
   padding: 14px 16px;
-  background: linear-gradient(to top, rgba(7, 19, 48, 0.92), transparent);
+  background: linear-gradient(to top, rgba(86, 0, 15, 0.94), transparent);
   color: #FFFFFF;
 }
 
@@ -99,10 +99,10 @@
   display: block;
   font-family: var(--font-ui);
   font-size: 0.62rem;
-  font-weight: 800;
-  letter-spacing: 0.14em;
+  font-weight: 700;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--accent-teal);
+  color: var(--accent-on-dark);
   margin-bottom: 3px;
 }
 
@@ -119,9 +119,9 @@
   left: 12px;
   z-index: 3;
   padding: 5px 11px;
-  border-radius: var(--radius-pill);
-  background-color: rgba(7, 91, 96, 0.92);
-  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: var(--radius-sm);
+  background-color: rgba(86, 0, 15, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.32);
   color: #FFFFFF;
   font-family: var(--font-ui);
   font-size: 0.62rem;
@@ -163,11 +163,11 @@
   position: absolute;
   width: clamp(92px, 12vw, 150px);
   aspect-ratio: 4 / 3;
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-sm);
   overflow: hidden;
-  border: 2px solid rgba(126, 212, 216, 0.45);
+  border: 2px solid rgba(255, 255, 255, 0.45);
   box-shadow: var(--shadow-float);
-  background-color: var(--brand-navy-deep);
+  background-color: var(--brand-deep);
 }
 
 .orbital-card img {
@@ -188,10 +188,10 @@
   text-align: center;
   max-width: min(74%, 340px);
   padding: 22px;
-  border-radius: var(--radius-lg);
-  background: rgba(11, 29, 70, 0.9);
+  border-radius: var(--radius-md);
+  background: rgba(86, 0, 15, 0.94);
   backdrop-filter: blur(12px);
-  border: 1px solid rgba(126, 212, 216, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.35);
   color: #FFFFFF;
 }
 
@@ -210,9 +210,9 @@
 
 .fan-step-pill {
   padding: 5px 12px;
-  border-radius: var(--radius-pill);
-  background-color: rgba(11, 29, 70, 0.55);
-  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: var(--radius-sm);
+  background-color: rgba(86, 0, 15, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.3);
   color: #FFFFFF;
   font-family: var(--font-ui);
   font-size: 0.64rem;

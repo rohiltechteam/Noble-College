@@ -1,43 +1,22 @@
-import { useEffect, useRef, useState } from 'react';
+import { Fragment, useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'motion/react';
-import { ArrowRight, ArrowUpRight, ChevronDown } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, ChevronDown, Mail, MapPin, Phone } from 'lucide-react';
 import { COLLEGE_INFO } from '../data/collegeData';
-import { PRIMARY_NAV_ITEMS } from '../data/navigationData';
+import { PRIMARY_NAV_ITEMS, TOP_BAR_LINKS } from '../data/navigationData';
 import ThemeToggle from './ThemeToggle';
+import OfficialLogo from './OfficialLogo';
 import '../styles/navbar.css';
 
-function BrandSeal() {
-  return (
-    <span className="brand-seal" aria-hidden="true">
-      <svg width="20" height="20" viewBox="0 0 32 32" fill="none">
-        <path
-          d="M16 3L27 8V16C27 22.8 22.3 27.6 16 29.5C9.7 27.6 5 22.8 5 16V8L16 3Z"
-          stroke="currentColor"
-          strokeWidth="1.8"
-        />
-        <path
-          d="M11 21V11L21 21V11"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-      </svg>
-    </span>
-  );
-}
-
 /**
- * 10-item University Navigation Architecture:
- * - Transparent-to-solid scroll transition
- * - Motion `layoutId` active tab underline indicator
- * - Hover & keyboard-accessible Mega Menu panels
- * - Distinct Apply Now CTA & Theme Toggle
- * - Full-screen mobile drawer with expandable sub-menus
+ * Institutional Navigation Architecture:
+ * - Section A: Slim Maroon Top Information Bar (Address, Phones, Email + Institutional Links)
+ * - Section B: Clean White Main Navigation Bar (Official Logo + 7 Links + Maroon Apply Now CTA)
+ * - Motion `layoutId` active underline indicator & accessible Mega Menu panels
+ * - Responsive Mobile Full-Screen Drawer with expandable sub-menus
  */
 export default function Navbar() {
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
   const [scrolled, setScrolled] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [openMenuId, setOpenMenuId] = useState(null);
@@ -49,6 +28,15 @@ export default function Navbar() {
   const activeMegaItem = navItems.find((item) => item.id === openMenuId && item.megaMenu);
 
   const isRouteActive = (item) => {
+    if (item.id === 'gallery') {
+      return pathname === '/campus-life' && hash === '#gallery';
+    }
+    if (item.id === 'campus') {
+      if (pathname === '/campus-life' && hash === '#gallery') return false;
+      return item.matchPaths.some(
+        (prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`)
+      );
+    }
     if (item.path === '/') return pathname === '/';
     if (Array.isArray(item.matchPaths)) {
       return item.matchPaths.some(
@@ -61,10 +49,10 @@ export default function Navbar() {
   useEffect(() => {
     setDrawerOpen(false);
     setOpenMenuId(null);
-  }, [pathname]);
+  }, [pathname, hash]);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 32);
+    const onScroll = () => setScrolled(window.scrollY > 36);
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
@@ -99,17 +87,49 @@ export default function Navbar() {
 
   return (
     <>
+      {/* SECTION A — SLIM MAROON TOP INFORMATION BAR */}
+      <div className="top-info-bar" role="region" aria-label="College Contact Information">
+        <div className="container top-info-wrap">
+          <div className="top-info-left">
+            <span className="top-info-item top-info-address">
+              <MapPin size={13} strokeWidth={2} aria-hidden="true" />
+              <span>Palavanatham, Aruppukottai, TN – 626004</span>
+            </span>
+            <a href={`tel:${COLLEGE_INFO.phones[0].tel}`} className="top-info-item">
+              <Phone size={12} strokeWidth={2} aria-hidden="true" />
+              <span>{COLLEGE_INFO.phones[0].display}</span>
+            </a>
+            <a href={`mailto:${COLLEGE_INFO.email}`} className="top-info-item">
+              <Mail size={12} strokeWidth={2} aria-hidden="true" />
+              <span>{COLLEGE_INFO.email}</span>
+            </a>
+          </div>
+
+          <nav className="top-info-right" aria-label="Quick Institutional Links">
+            {TOP_BAR_LINKS.map((link, idx) => (
+              <Fragment key={link.to}>
+                {idx > 0 && (
+                  <span className="top-info-sep" aria-hidden="true">
+                    |
+                  </span>
+                )}
+                <Link to={link.to} className="top-info-link">
+                  {link.label}
+                </Link>
+              </Fragment>
+            ))}
+          </nav>
+        </div>
+      </div>
+
+      {/* SECTION B — CLEAN WHITE MAIN NAVIGATION BAR */}
       <header
         className={`site-header${scrolled ? ' is-scrolled' : ''}`}
         onMouseLeave={scheduleCloseMenu}
       >
         <div className="container nav-wrap">
           <Link to="/" className="brand" aria-label="Noble College Home">
-            <BrandSeal />
-            <span>
-              <span className="brand-name">{COLLEGE_INFO.name}</span>
-              <span className="brand-sub">{COLLEGE_INFO.tagline}</span>
-            </span>
+            <OfficialLogo size="nav" />
           </Link>
 
           <nav className="nav-desktop" aria-label="Primary Navigation">
@@ -165,7 +185,7 @@ export default function Navbar() {
             {applyItem && (
               <Link
                 to={applyItem.path}
-                className="btn btn-teal nav-cta"
+                className="btn btn-primary nav-cta"
                 aria-current={pathname === applyItem.path ? 'page' : undefined}
               >
                 <span>{applyItem.label}</span>
@@ -202,7 +222,7 @@ export default function Navbar() {
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
             onMouseEnter={() => openMenu(activeMegaItem.id)}
             onMouseLeave={scheduleCloseMenu}
             role="region"
@@ -219,7 +239,7 @@ export default function Navbar() {
                   <Link
                     to={activeMegaItem.megaMenu.featured.to}
                     className="btn btn-light"
-                    style={{ padding: '10px 18px', fontSize: '0.8rem' }}
+                    style={{ padding: '9px 16px', fontSize: '0.8rem' }}
                     onClick={() => setOpenMenuId(null)}
                   >
                     <span>{activeMegaItem.megaMenu.featured.cta}</span>
@@ -231,9 +251,9 @@ export default function Navbar() {
               {activeMegaItem.megaMenu.columns.map((col, colIdx) => (
                 <motion.div
                   key={col.heading}
-                  initial={{ opacity: 0, y: 10 }}
+                  initial={{ opacity: 0, y: 8 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.28, delay: 0.05 + colIdx * 0.05, ease: [0.16, 1, 0.3, 1] }}
+                  transition={{ duration: 0.24, delay: 0.04 + colIdx * 0.04, ease: [0.16, 1, 0.3, 1] }}
                 >
                   <div className="megamenu-col-head">{col.heading}</div>
                   <div className="megamenu-links">
@@ -242,7 +262,7 @@ export default function Navbar() {
                         key={sub.to}
                         initial={{ opacity: 0, x: -6 }}
                         animate={{ opacity: 1, x: 0 }}
-                        transition={{ duration: 0.24, delay: 0.07 + colIdx * 0.05 + linkIdx * 0.035 }}
+                        transition={{ duration: 0.2, delay: 0.05 + colIdx * 0.04 + linkIdx * 0.03 }}
                       >
                         <Link
                           to={sub.to}
@@ -274,7 +294,7 @@ export default function Navbar() {
             initial={{ clipPath: 'inset(0 0 100% 0)', opacity: 0.92 }}
             animate={{ clipPath: 'inset(0 0 0% 0)', opacity: 1 }}
             exit={{ clipPath: 'inset(0 0 100% 0)', opacity: 0.92 }}
-            transition={{ duration: 0.44, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
           >
             <nav aria-label="Mobile Navigation">
               <ul className="mobile-drawer-list">
@@ -290,11 +310,11 @@ export default function Navbar() {
                     <motion.li
                       key={item.id}
                       className="mobile-link-row"
-                      initial={{ y: 16, opacity: 0 }}
+                      initial={{ y: 14, opacity: 0 }}
                       animate={{ y: 0, opacity: 1 }}
                       transition={{
-                        delay: 0.05 + idx * 0.03,
-                        duration: 0.34,
+                        delay: 0.04 + idx * 0.025,
+                        duration: 0.3,
                         ease: [0.16, 1, 0.3, 1],
                       }}
                     >
@@ -335,7 +355,7 @@ export default function Navbar() {
                             initial={{ height: 0, opacity: 0 }}
                             animate={{ height: 'auto', opacity: 1 }}
                             exit={{ height: 0, opacity: 0 }}
-                            transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
+                            transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
                             style={{ overflow: 'hidden' }}
                           >
                             {subLinks.map((sub) => (
@@ -366,7 +386,7 @@ export default function Navbar() {
               </div>
               <Link
                 to="/apply"
-                className="btn btn-teal"
+                className="btn btn-light"
                 onClick={() => setDrawerOpen(false)}
               >
                 <span>Apply Now (Admission Enquiry)</span>

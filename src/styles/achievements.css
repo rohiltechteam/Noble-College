@@ -5,9 +5,9 @@
 .achievements-orbit-svg {
   margin-top: 32px;
   opacity: 0.45;
-  color: var(--brand-navy);
+  color: var(--brand-primary);
 }
 
 html[data-theme="dark"] .achievements-orbit-svg {
-  color: #F08DA9;
+  color: var(--accent-on-dark);
 }

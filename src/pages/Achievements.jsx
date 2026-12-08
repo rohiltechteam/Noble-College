@@ -36,7 +36,7 @@ export default function Achievements() {
                 top: 0,
                 width: '42%',
                 height: '100%',
-                background: 'linear-gradient(145deg, rgba(112, 36, 59, 0.56), rgba(7, 91, 96, 0.25))',
+                background: 'linear-gradient(145deg, rgba(86, 0, 15, 0.56), rgba(255, 255, 255, 0.14))',
                 clipPath: 'polygon(24% 0, 100% 0, 100% 100%, 0 100%)',
               }}
             />
@@ -102,7 +102,7 @@ export default function Achievements() {
 
             <div className="honour-list">
               {ACHIEVEMENT_PILLARS.map((pillar) => (
-                <TiltCard key={pillar.idx} maxTilt={3} glowColor="rgba(11, 29, 70, 0.08)">
+                <TiltCard key={pillar.idx} maxTilt={3} glowColor="rgba(133, 0, 24, 0.08)">
                   <div className="honour-item reveal-up">
                     <span className="honour-idx">{pillar.idx}</span>
                     <div>
@@ -120,8 +120,8 @@ export default function Achievements() {
           </div>
         </section>
 
-        {/* Verified Rank-Holder Archive Placeholders (Royal Burgundy Band) */}
-        <section className="section band-burgundy" aria-labelledby="archive-title">
+        {/* Verified Rank-Holder Archive Placeholders */}
+        <section className="section band-navy" aria-labelledby="archive-title">
           <div className="container">
             <div className="split-header">
               <div>

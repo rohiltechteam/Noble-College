@@ -1,6 +1,6 @@
 /* ==========================================================================
    CINEMATIC CAROUSEL — RESPONSIVE SWIPE, DRAG & ANIMATED INDICATORS
-   Navy Blue (#0B1D46) & Dark Teal Green (#075B60) + Light / Dark Theme
+   Primary Maroon (#850018 / #56000F), Pure White (#FFFFFF) & Soft Neutral (#F8F6F5)
    ========================================================================== */
 
 .cc-root {
@@ -72,16 +72,16 @@
 
 .cc-dot.is-active {
   width: 42px;
-  background-color: var(--brand-teal);
+  background-color: var(--brand-primary);
 }
 
 .band-navy .cc-dot.is-active,
 .band-teal .cc-dot.is-active {
-  background-color: var(--accent-teal);
+  background-color: #FFFFFF;
 }
 
 html[data-theme="dark"] .cc-dot.is-active {
-  background-color: var(--accent-teal);
+  background-color: var(--accent-on-dark);
 }
 
 .cc-nav-group {
@@ -117,8 +117,8 @@ html[data-theme="dark"] .cc-dot.is-active {
 }
 
 .cc-nav-btn:hover:not(:disabled) {
-  background-color: var(--brand-teal);
-  border-color: var(--brand-teal);
+  background-color: var(--brand-primary);
+  border-color: var(--brand-primary);
   color: #FFFFFF;
   transform: translateY(-2px);
 }
@@ -130,7 +130,7 @@ html[data-theme="dark"] .cc-dot.is-active {
 
 .band-navy .cc-nav-btn,
 .band-teal .cc-nav-btn {
-  border-color: rgba(255, 255, 255, 0.32);
+  border-color: rgba(255, 255, 255, 0.45);
   background-color: rgba(255, 255, 255, 0.08);
   color: #FFFFFF;
 }
@@ -139,7 +139,7 @@ html[data-theme="dark"] .cc-dot.is-active {
 .band-teal .cc-nav-btn:hover:not(:disabled) {
   background-color: #FFFFFF;
   border-color: #FFFFFF;
-  color: var(--brand-navy);
+  color: var(--brand-primary);
 }
 
 @media (max-width: 1024px) {

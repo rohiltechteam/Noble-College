@@ -1,95 +1,114 @@
 /* ==========================================================================
    NOBLE COLLEGE — CENTRALIZED DESIGN TOKENS & THEME SYSTEM
-   Finalized Brand Palette: Navy Blue (#0B1D46 / #071330) & Dark Teal Green (#075B60 / #044145)
-   Light Theme: #FFFFFF / #F4F6FA | Dark Theme: #000000 / #101010
+   Official Institutional Palette:
+     Primary Maroon:   #850018
+     Deep Maroon:      #56000F
+     Pure White:       #FFFFFF
+     Soft Neutral:     #F8F6F5
+     Primary Text:     #262222
+     Secondary Text:   #686060
+     Light Border:     #E8E2E2
+   Typography: IBM Plex Sans (400, 500, 600, 700)
    ========================================================================== */
 
 :root {
   /* Core Institutional Brand Tokens */
-  --brand-navy: #0B1D46;
-  --brand-navy-deep: #071330;
-  --brand-teal: #075B60;
-  --brand-teal-deep: #044145;
+  --brand-primary: #850018;
+  --brand-deep: #56000F;
+  --brand-hover: #6E0014;
+  --brand-soft: #F8F6F5;
+  --brand-rose-tint: #F9EFF1;
 
-  /* Accessible High-Contrast Accent for Dark & Brand Surfaces */
-  --accent-teal: #7ED4D8;
+  /* High-Contrast Accent Tokens (Strictly Maroon + White Palette) */
+  --accent-highlight: #850018;
+  --accent-on-dark: #F7D9DE;
+  --accent-border-dark: rgba(255, 255, 255, 0.24);
 
-  /* Typography */
-  --font-display: 'Playfair Display', Georgia, serif;
-  --font-ui: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-body: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  /* Typography — IBM Plex Sans Exclusively */
+  --font-display: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-ui: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
 
   /* Motion & Easing */
   --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
   --theme-transition:
-    background-color 0.4s cubic-bezier(0.22, 1, 0.36, 1),
-    color 0.4s cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 0.4s cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    background-color 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1);
 
   /* Layout & Spacing */
-  --container-max: 1360px;
+  --container-max: 1320px;
+  --topbar-h: 36px;
   --nav-h: 74px;
-  --section-py: clamp(64px, 7vw, 112px);
+  --section-py: clamp(56px, 6.2vw, 92px);
 
-  /* Radius Scale */
-  --radius-sm: 10px;
-  --radius-btn: 12px;
-  --radius-md: 18px;
-  --radius-lg: 24px;
-  --radius-xl: 30px;
+  /* Refined Institutional Radii */
+  --radius-sm: 4px;
+  --radius-btn: 4px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
+  --radius-xl: 12px;
   --radius-pill: 999px;
 }
 
-/* LIGHT THEME (#FFFFFF Main Background) */
+/* LIGHT THEME (Pure White #FFFFFF Dominant + Soft Neutral #F8F6F5) */
 html[data-theme="light"] {
   --neutral-bg: #FFFFFF;
   --neutral-surface: #FFFFFF;
-  --neutral-surface-alt: #F4F6FA;
-  --neutral-text: #0B1D46;
-  --neutral-muted: #424854;
-  --neutral-subtle: #5D6472;
-  --neutral-line: #E5E7EB;
-  --neutral-line-strong: rgba(11, 29, 70, 0.24);
+  --neutral-surface-alt: #F8F6F5;
+  --neutral-text: #262222;
+  --neutral-muted: #686060;
+  --neutral-subtle: #686060;
+  --neutral-line: #E8E2E2;
+  --neutral-line-strong: rgba(133, 0, 24, 0.24);
 
-  --brand-tint: rgba(11, 29, 70, 0.055);
-  --brand-teal-tint: rgba(7, 91, 96, 0.08);
+  --brand-tint: rgba(133, 0, 24, 0.06);
+  --brand-soft-tint: #F8F6F5;
 
-  --shadow-card: 0 12px 32px -14px rgba(11, 29, 70, 0.14);
-  --shadow-soft: 0 18px 42px -16px rgba(11, 29, 70, 0.16);
-  --shadow-float: 0 28px 72px -20px rgba(11, 29, 70, 0.24);
+  --shadow-card: 0 4px 18px -6px rgba(38, 34, 34, 0.08);
+  --shadow-soft: 0 10px 28px -10px rgba(86, 0, 15, 0.12);
+  --shadow-float: 0 20px 44px -16px rgba(86, 0, 15, 0.18);
 
-  --nav-bg: rgba(11, 29, 70, 0.8);
-  --nav-bg-scrolled: rgba(7, 19, 48, 0.96);
+  --topbar-bg: #850018;
+  --topbar-text: #FFFFFF;
+  --nav-bg: #FFFFFF;
+  --nav-bg-scrolled: rgba(255, 255, 255, 0.98);
+  --nav-text: #262222;
+  --nav-border: #E8E2E2;
   --megamenu-bg: #FFFFFF;
-  --megamenu-text: #0B1D46;
-  --megamenu-muted: #424854;
-  --footer-bg: #0B1D46;
+  --megamenu-text: #262222;
+  --megamenu-muted: #686060;
+  --footer-bg: #56000F;
 }
 
-/* DARK THEME (#000000 Main Background) */
+/* DARK THEME (Deep Maroon-Charcoal Surfaces + High-Contrast White Text) */
 html[data-theme="dark"] {
-  --neutral-bg: #000000;
-  --neutral-surface: #101010;
-  --neutral-surface-alt: #101010;
+  --neutral-bg: #170B0D;
+  --neutral-surface: #221013;
+  --neutral-surface-alt: #2B1317;
   --neutral-text: #FFFFFF;
-  --neutral-muted: #D0D0D0;
-  --neutral-subtle: #9CA3AF;
-  --neutral-line: #292929;
-  --neutral-line-strong: rgba(255, 255, 255, 0.28);
+  --neutral-muted: #E0D3D5;
+  --neutral-subtle: #C8B4B7;
+  --neutral-line: #442228;
+  --neutral-line-strong: rgba(247, 217, 222, 0.28);
 
-  --brand-tint: rgba(11, 29, 70, 0.45);
-  --brand-teal-tint: rgba(7, 91, 96, 0.36);
+  --brand-tint: rgba(133, 0, 24, 0.36);
+  --brand-soft-tint: rgba(133, 0, 24, 0.22);
 
-  --shadow-card: 0 14px 36px -12px rgba(0, 0, 0, 0.85);
-  --shadow-soft: 0 20px 44px -14px rgba(0, 0, 0, 0.9);
-  --shadow-float: 0 32px 84px -18px rgba(0, 0, 0, 0.96);
+  --shadow-card: 0 10px 28px -10px rgba(0, 0, 0, 0.65);
+  --shadow-soft: 0 16px 36px -12px rgba(0, 0, 0, 0.75);
+  --shadow-float: 0 24px 56px -16px rgba(0, 0, 0, 0.85);
 
-  --nav-bg: rgba(7, 19, 48, 0.78);
-  --nav-bg-scrolled: rgba(7, 19, 48, 0.96);
-  --megamenu-bg: #101010;
+  --topbar-bg: #56000F;
+  --topbar-text: #FFFFFF;
+  --nav-bg: #221013;
+  --nav-bg-scrolled: rgba(34, 16, 19, 0.98);
+  --nav-text: #FFFFFF;
+  --nav-border: rgba(255, 255, 255, 0.14);
+  --megamenu-bg: #221013;
   --megamenu-text: #FFFFFF;
-  --megamenu-muted: #D0D0D0;
-  --footer-bg: #071330;
+  --megamenu-muted: #E0D3D5;
+  --footer-bg: #3D000B;
 }

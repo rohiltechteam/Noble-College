@@ -1,6 +1,6 @@
 /* ==========================================================================
    ACADEMICS PAGE STYLES — FILTER BAR, DEGREE INDEX, STICKY DOSSIER
-   Navy Blue (#0B1D46) & Dark Teal Green (#075B60) + Light/Dark System
+   Maroon Red (#850018 / #56000F) + Pure White (#FFFFFF) + Soft Neutral (#F8F6F5)
    ========================================================================== */
 
 .academics-nav-bar {
@@ -54,12 +54,12 @@
 }
 
 .stream-tab.is-active {
-  color: var(--brand-navy);
+  color: var(--brand-deep);
 }
 
 .stream-tab.is-active:hover {
   background-color: transparent;
-  color: var(--brand-navy);
+  color: var(--brand-deep);
 }
 
 .level-switches {
@@ -88,12 +88,12 @@
   position: absolute;
   inset: 0;
   border-radius: var(--radius-pill);
-  background-color: var(--brand-teal);
+  background-color: #FFFFFF;
   z-index: 1;
 }
 
 .level-switch.is-active {
-  color: #FFFFFF;
+  color: var(--brand-primary);
 }
 
 .academics-showcase {
@@ -200,13 +200,13 @@
   display: inline-block;
   font-family: var(--font-ui);
   font-size: 0.7rem;
-  font-weight: 800;
-  letter-spacing: 0.14em;
+  font-weight: 700;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   padding: 6px 14px;
-  border-radius: var(--radius-pill);
-  background-color: var(--brand-teal);
-  color: #FFFFFF;
+  border-radius: var(--radius-sm);
+  background-color: #FFFFFF;
+  color: var(--brand-primary);
   margin-bottom: 12px;
 }
 

@@ -107,7 +107,7 @@ export default function Academics() {
             caption: 'ISO 9001:2015 Academic Process',
           }}
           ambientNode={
-            <WireframeOrbit size={168} className="hero-orbit-corner" accent="rgba(126, 212, 216, 0.65)" />
+            <WireframeOrbit size={168} className="hero-orbit-corner" accent="rgba(255, 255, 255, 0.35)" />
           }
         />
 
@@ -321,7 +321,7 @@ export default function Academics() {
                         borderRadius: 'var(--radius-lg)',
                         overflow: 'hidden',
                         backgroundColor: 'rgba(255, 255, 255, 0.07)',
-                        border: '1px solid rgba(126, 212, 216, 0.25)',
+                        border: '1px solid rgba(255, 255, 255, 0.28)',
                         display: 'flex',
                         flexDirection: 'column',
                       }}
@@ -337,7 +337,7 @@ export default function Academics() {
                       </div>
                       <div style={{ padding: '20px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', flex: 1, gap: '12px' }}>
                         <div>
-                          <div style={{ fontFamily: 'var(--font-ui)', fontSize: '0.66rem', fontWeight: 800, letterSpacing: '0.14em', textTransform: 'uppercase', color: 'var(--accent-teal)', marginBottom: '6px' }}>
+                          <div style={{ fontFamily: 'var(--font-ui)', fontSize: '0.66rem', fontWeight: 800, letterSpacing: '0.14em', textTransform: 'uppercase', color: 'var(--accent-on-dark)', marginBottom: '6px' }}>
                             {dept.code} &bull; {dept.category}
                           </div>
                           <h4 style={{ fontFamily: 'var(--font-display)', fontSize: '1.3rem', color: '#FFFFFF', marginBottom: '6px' }}>

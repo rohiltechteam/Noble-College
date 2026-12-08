@@ -210,7 +210,7 @@ export default function About() {
             <path
               className="motto-arc-draw svg-draw"
               d="M120 460 C 520 310, 960 220, 1480 310"
-              stroke="#7ED4D8"
+              stroke="#F7D9DE"
               strokeWidth="2.8"
             />
           </svg>
@@ -235,7 +235,7 @@ export default function About() {
           <div className="container">
             <div className="mv-split-grid">
               <TiltCard className="mv-panel mv-panel-navy" maxTilt={4}>
-                <div className="eyebrow" style={{ color: '#7ED4D8' }}>
+                <div className="eyebrow" style={{ color: 'var(--accent-on-dark)' }}>
                   <span className="eyebrow-bar" aria-hidden="true" />
                   <span>Institutional Vision</span>
                 </div>
@@ -248,7 +248,7 @@ export default function About() {
               </TiltCard>
 
               <TiltCard className="mv-panel mv-panel-teal" maxTilt={4}>
-                <div className="eyebrow" style={{ color: '#7ED4D8' }}>
+                <div className="eyebrow" style={{ color: 'var(--accent-on-dark)' }}>
                   <span className="eyebrow-bar" aria-hidden="true" />
                   <span>Institutional Mission</span>
                 </div>
@@ -506,9 +506,9 @@ export default function About() {
                 preserveAspectRatio="none"
                 aria-hidden="true"
               >
-                <path className="svg-draw" d="M 240 60 H 760" stroke="#075B60" strokeWidth="2" strokeDasharray="6 6" />
-                <path className="svg-draw" d="M 500 60 V 250" stroke="#075B60" strokeWidth="2" />
-                <path className="svg-draw" d="M 240 250 H 760" stroke="#7ED4D8" strokeWidth="2" strokeDasharray="6 6" />
+                <path className="svg-draw" d="M 240 60 H 760" stroke="#850018" strokeWidth="2" strokeDasharray="6 6" />
+                <path className="svg-draw" d="M 500 60 V 250" stroke="#850018" strokeWidth="2" />
+                <path className="svg-draw" d="M 240 250 H 760" stroke="#56000F" strokeWidth="2" strokeDasharray="6 6" />
               </svg>
               <div className="pillars-2col org-nodes-grid" style={{ marginBlock: 0 }}>
                 {ORGANOGRAM_NODES.map((node) => (

@@ -408,14 +408,14 @@ export default function ContactJourneyTrail() {
             <defs>
               <linearGradient id="ceJourneyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
                 <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.95" />
-                <stop offset="50%" stopColor="#7ED4D8" stopOpacity="0.96" />
+                <stop offset="50%" stopColor="#F7D9DE" stopOpacity="0.96" />
                 <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0.95" />
               </linearGradient>
             </defs>
             <path
               ref={glowRef}
-              stroke="#7ED4D8"
-              strokeOpacity="0.26"
+              stroke="#FFFFFF"
+              strokeOpacity="0.22"
               strokeWidth="9"
               strokeLinecap="round"
             />
@@ -432,15 +432,15 @@ export default function ContactJourneyTrail() {
                   dotRefs.current[idx] = el;
                 }}
               >
-                <circle r="13" fill="rgba(126, 212, 216, 0.2)" />
-                <circle r="5.5" fill="#FFFFFF" stroke="#075B60" strokeWidth="2.5" />
+                <circle r="13" fill="rgba(255, 255, 255, 0.2)" />
+                <circle r="5.5" fill="#FFFFFF" stroke="#850018" strokeWidth="2.5" />
               </g>
             ))}
             <circle
               ref={travelerRef}
               r="7"
-              fill="#7ED4D8"
-              stroke="#FFFFFF"
+              fill="#FFFFFF"
+              stroke="#850018"
               strokeWidth="2.2"
             />
           </svg>

@@ -21,8 +21,8 @@ export default function WireframeOrbit({
         <ellipse cx="100" cy="100" rx="64" ry="88" stroke="currentColor" strokeWidth="0.95" opacity="0.38" />
         <line x1="12" y1="100" x2="188" y2="100" stroke="currentColor" strokeWidth="1" opacity="0.35" />
         <line x1="100" y1="12" x2="100" y2="188" stroke="currentColor" strokeWidth="1" opacity="0.35" />
-        <circle cx="100" cy="12" r="3.5" fill="#7ED4D8" />
-        <circle cx="188" cy="100" r="3.5" fill="#7ED4D8" />
+        <circle cx="100" cy="12" r="3.5" fill="currentColor" />
+        <circle cx="188" cy="100" r="3.5" fill="currentColor" />
       </svg>
     </div>
   );

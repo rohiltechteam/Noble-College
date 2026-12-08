@@ -79,7 +79,7 @@ export default function NewsEvents() {
                 <span>Featured Dispatches</span>
               </div>
               <h2 id="news-featured-title" className="editorial-h2" style={{ fontSize: 'clamp(1.8rem, 3vw, 2.5rem)' }}>
-                Highlighted Campus <em style={{ fontStyle: 'italic', color: 'var(--teal-deep)' }}>Bulletins</em>
+                Highlighted Campus <em style={{ color: 'var(--brand-primary)' }}>Bulletins</em>
               </h2>
             </div>
 

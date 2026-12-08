@@ -1,62 +1,238 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { Fragment, useEffect, useLayoutEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import gsap from 'gsap';
-import { motion } from 'motion/react';
-import { ArrowRight, ArrowUpRight, Compass, GraduationCap, Users } from 'lucide-react';
+import { ArrowRight, Phone } from 'lucide-react';
 import {
   ACADEMICS_PHOTOS,
+  ACHIEVEMENT_PILLARS,
   COLLEGE_INFO,
   DEGREE_PROGRAMMES,
-  HOME_DASHBOARD_METRICS,
-  HOME_FEATURES,
-  HOME_GALLERY_ITEMS,
-  INSTITUTIONAL_STRENGTHS,
+  DEPARTMENTS_DATA,
   NEWS_EVENTS_ITEMS,
 } from '../data/collegeData';
-import { VERIFICATION_STATUS } from '../data/verificationRegister';
 import { runHomeAnimations } from '../animations/homeAnimations';
 import SplitText from '../components/SplitText';
 import SectionHeader from '../components/SectionHeader';
 import StatusBadge from '../components/StatusBadge';
 import PageTransition from '../components/PageTransition';
-import TiltCard from '../components/TiltCard';
 import MagneticButton from '../components/MagneticButton';
 import OptimizedImage from '../components/OptimizedImage';
-import ScrollFanShowcase from '../components/ScrollFanShowcase';
-import AmbientParticles from '../components/AmbientParticles';
-import LiquidMorphBackdrop from '../components/LiquidMorphBackdrop';
-import MorphingKicker from '../components/MorphingKicker';
-import CinematicCarousel from '../components/CinematicCarousel';
+import HeroCarousel from '../components/HeroCarousel';
+import HomeActivitiesJourney from '../components/HomeActivitiesJourney';
 import '../styles/home.css';
 
-const CREDENTIAL_MARQUEE_ITEMS = [
-  'MKU Affiliated Institution',
-  'ISO 9001:2015 Certified Quality System',
-  'Co-Educational Arts & Science',
-  'Established 2018',
-  'Palavanatham, Aruppukottai',
-  'Motto: FLY HIGH',
+const WHY_CHOOSE_BENEFITS = [
+  {
+    title: 'ICT-enabled classrooms',
+    detail: 'Spacious, well-lit lecture rooms equipped with interactive audio-visual presentation tools.',
+  },
+  {
+    title: 'Laboratories',
+    detail: 'Modern campus computing and science laboratories supporting hands-on experimentation.',
+  },
+  {
+    title: 'Faculty mentorship',
+    detail: 'Qualified educators committed to conceptual clarity and personal student guidance.',
+  },
+  {
+    title: 'Competitive examination coaching',
+    detail: 'Free on-campus coaching for TNPSC, RRB, Banking, UPSC, and SSC examinations.',
+  },
+  {
+    title: 'Vocational skill training',
+    detail: 'Practical self-reliance workshops in Typewriting, Tailoring, Embroidery, and Aari Work.',
+  },
+  {
+    title: 'Scholarships',
+    detail: 'Institutional and government scholarship facilitation for deserving students via the College Office.',
+  },
 ];
 
-const STREAM_TABS = [
-  { key: 'all', label: 'All Programmes' },
-  { key: 'arts', label: 'Arts & Humanities' },
-  { key: 'science', label: 'Science & Technology' },
-  { key: 'commerce', label: 'Commerce & Management' },
-];
+/**
+ * Lucide-faithful institutional highlight icons with structured sub-paths
+ * for individual GSAP SVG choreography (viewport entrance & hover accent).
+ */
+function HighlightIcon({ id }) {
+  if (id === 'est') {
+    return (
+      <svg
+        width="22"
+        height="22"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        className="hi-svg hi-svg-cal"
+        aria-hidden="true"
+      >
+        <rect
+          className="hi-cal-date-bg"
+          x="6"
+          y="12.5"
+          width="12"
+          height="6.5"
+          rx="1.5"
+          fill="#F3D48A"
+          fillOpacity="0.28"
+          stroke="none"
+        />
+        <rect className="hi-cal-outline hi-draw" x="3" y="4" width="18" height="18" rx="2" />
+        <path className="hi-cal-pins hi-draw" d="M8 2v4M16 2v4" />
+        <path className="hi-cal-divider hi-draw" d="M3 10h18" />
+        <path
+          className="hi-cal-dots"
+          d="M8 14h.01M12 14h.01M16 14h.01M8 17.5h.01M12 17.5h.01"
+          stroke="#F3D48A"
+          strokeWidth="2.1"
+        />
+      </svg>
+    );
+  }
 
-function FeatureIcon({ type }) {
-  if (type === 'graduation') return <GraduationCap size={24} strokeWidth={1.8} aria-hidden="true" />;
-  if (type === 'users') return <Users size={24} strokeWidth={1.8} aria-hidden="true" />;
-  return <Compass size={24} strokeWidth={1.8} aria-hidden="true" />;
+  if (id === 'coed') {
+    return (
+      <svg
+        width="22"
+        height="22"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        className="hi-svg hi-svg-users"
+        aria-hidden="true"
+      >
+        <g className="hi-user-primary">
+          <path className="hi-draw" d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+          <circle className="hi-draw" cx="9" cy="7" r="4" />
+        </g>
+        <g className="hi-user-secondary">
+          <path className="hi-draw" d="M22 21v-2a4 4 0 0 0-3-3.87" stroke="#F3D48A" />
+          <path className="hi-draw" d="M16 3.13a4 4 0 0 1 0 7.75" stroke="#F3D48A" />
+        </g>
+      </svg>
+    );
+  }
+
+  if (id === 'streams') {
+    return (
+      <svg
+        width="22"
+        height="22"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        className="hi-svg hi-svg-book"
+        aria-hidden="true"
+      >
+        <g className="hi-book-group">
+          <path className="hi-book-spine hi-draw" d="M12 7v14" />
+          <path
+            className="hi-book-left hi-draw"
+            d="M12 7a4 4 0 0 0-4-4H3a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h6a3 3 0 0 1 3 3"
+          />
+          <path
+            className="hi-book-right hi-draw"
+            d="M12 7a4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3"
+          />
+          <path
+            className="hi-book-pages"
+            d="M5.5 8h3M5.5 11.5h3.5M15.5 8h3M15 11.5h3.5"
+            stroke="#F3D48A"
+            strokeWidth="1.5"
+          />
+        </g>
+      </svg>
+    );
+  }
+
+  if (id === 'mku') {
+    return (
+      <svg
+        width="22"
+        height="22"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        className="hi-svg hi-svg-landmark"
+        aria-hidden="true"
+      >
+        <line className="hi-landmark-base hi-draw" x1="3" x2="21" y1="22" y2="22" />
+        <polygon className="hi-landmark-roof hi-draw" points="12 2 20 7 4 7" />
+        <line className="hi-landmark-pillar hi-draw" x1="6" x2="6" y1="18" y2="11" />
+        <line className="hi-landmark-pillar hi-draw" x1="10" x2="10" y1="18" y2="11" />
+        <line className="hi-landmark-pillar hi-draw" x1="14" x2="14" y1="18" y2="11" />
+        <line className="hi-landmark-pillar hi-draw" x1="18" x2="18" y1="18" y2="11" />
+      </svg>
+    );
+  }
+
+  return (
+    <svg
+      width="22"
+      height="22"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className="hi-svg hi-svg-badge"
+      aria-hidden="true"
+    >
+      <path
+        className="hi-badge-outline hi-draw"
+        d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"
+      />
+      <path className="hi-badge-check hi-draw" d="m9 12 2 2 4-4" stroke="#F3D48A" strokeWidth="2.1" />
+    </svg>
+  );
 }
+
+const INSTITUTIONAL_HIGHLIGHTS = [
+  {
+    id: 'est',
+    isYear: true,
+    val: '2018',
+    prefix: 'Established ',
+    label: 'Palavanatham, Aruppukottai',
+  },
+  {
+    id: 'coed',
+    val: 'Co-Educational Institution',
+    label: 'Inclusive Higher Education',
+  },
+  {
+    id: 'streams',
+    val: 'Arts and Science',
+    label: 'UG & PG Degree Programmes',
+  },
+  {
+    id: 'mku',
+    val: 'MKU Affiliation',
+    label: 'Madurai Kamaraj University',
+  },
+  {
+    id: 'iso',
+    val: 'ISO 9001:2015 Certified',
+    label: 'Quality Management Standard',
+  },
+];
 
 export default function Home() {
   const pageRef = useRef(null);
-  const [selectedStream, setSelectedStream] = useState('all');
 
   useEffect(() => {
-    document.title = 'Noble College | Co-Educational Higher Education — Palavanatham, Aruppukottai';
+    document.title = 'Noble College | Co-Educational Arts & Science — Palavanatham, Aruppukottai';
   }, []);
 
   useLayoutEffect(() => {
@@ -70,586 +246,364 @@ export default function Home() {
     };
   }, []);
 
-  const visibleProgrammes = DEGREE_PROGRAMMES.filter(
-    (prog) => selectedStream === 'all' || prog.stream === selectedStream
-  );
-
-  const keyStrengths = INSTITUTIONAL_STRENGTHS.slice(0, 5);
+  const homeNewsItems = NEWS_EVENTS_ITEMS.slice(0, 3);
 
   return (
     <PageTransition>
-      <div ref={pageRef}>
-        {/* 1. FULL-BLEED LAYERED CINEMATIC HERO */}
-        <section className="hero-split band-navy" aria-labelledby="hero-title">
-          <div className="hero-cinema-backdrop" aria-hidden="true">
-            <OptimizedImage
-              name="hero-campus"
-              alt=""
-              className="hero-cinema-img parallax-slow"
-              width={1376}
-              height={768}
-              sizes="100vw"
-              priority
-            />
-            <div className="hero-cinema-scrim" />
-          </div>
-          <div className="hero-bg-accent" aria-hidden="true" />
-          <AmbientParticles tone="light" density={24} />
+      <div ref={pageRef} className="home-page-scope">
+        {/* SECTION 1 — CINEMATIC FULL-WIDTH HERO IMAGE CAROUSEL */}
+        <HeroCarousel />
 
-          <div className="container hero-grid">
-            <div>
-              <div className="hero-kicker-tag hero-fade">
-                <span className="hero-kicker-pill">{COLLEGE_INFO.affiliation}</span>
-                <span>&bull;</span>
-                <MorphingKicker
-                  phrases={[
-                    `${COLLEGE_INFO.certificationShort} Certified`,
-                    'Co-Educational Campus',
-                    `Motto: ${COLLEGE_INFO.motto}`,
-                  ]}
-                />
-              </div>
-
-              <h1 id="hero-title" className="hero-main-headline" data-hero-split>
-                <SplitText
-                  mode="chars"
-                  segments={['Your ', { text: 'Future', em: true }, ' Starts Here.']}
-                />
-              </h1>
-
-              <p className="hero-support-copy hero-fade">
-                A co-educational Arts and Science institution in Palavanatham, Aruppukottai
-                committed to rural empowerment, employability, and academic discipline since 2018.
-              </p>
-
-              <div className="hero-actions hero-fade">
-                <MagneticButton>
-                  <Link to="/academics" className="btn btn-teal">
-                    <span>Explore Programs</span>
-                    <span className="btn-arrow" aria-hidden="true">
-                      <ArrowRight size={17} strokeWidth={2} />
-                    </span>
-                  </Link>
-                </MagneticButton>
-
-                <MagneticButton>
-                  <Link to="/apply" className="btn btn-light">
-                    <span>Apply Now</span>
-                    <span className="btn-arrow" aria-hidden="true">
-                      <ArrowUpRight size={17} strokeWidth={2} />
-                    </span>
-                  </Link>
-                </MagneticButton>
-              </div>
-
-              <div className="hero-facts-strip hero-fade">
-                <div>
-                  <div className="hero-fact-label">Campus</div>
-                  <div className="hero-fact-val">{COLLEGE_INFO.addressShort}</div>
-                </div>
-                <div>
-                  <div className="hero-fact-label">Identity</div>
-                  <div className="hero-fact-val">Co-Educational College</div>
-                </div>
-                <div>
-                  <div className="hero-fact-label">Motto &amp; Est.</div>
-                  <div className="hero-fact-val">
-                    {COLLEGE_INFO.motto} &bull; {COLLEGE_INFO.established}
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div className="hero-stage">
-              <div className="hero-geo-primary geo-shape geo-parallax" aria-hidden="true" />
-              <div className="hero-geo-secondary geo-shape" aria-hidden="true" />
-              <div className="hero-geo-pill geo-shape geo-float-loop" aria-hidden="true" />
-
-              <div className="hero-main-frame" id="hero-main-frame">
-                <span className="hero-float-pill">Co-Educational Campus</span>
-                <OptimizedImage
-                  name="hero-campus"
-                  alt="Noble College co-educational campus building and landscaped courtyard"
-                  className="hero-main-img parallax-slow"
-                  width={1376}
-                  height={768}
-                  sizes="(max-width: 960px) 100vw, 48vw"
-                  priority
-                />
-              </div>
-
-              <div className="hero-sub-frame parallax-fast" id="hero-sub-frame">
-                <OptimizedImage
-                  name="student-life"
-                  alt="Male and female students collaborating outdoors on campus"
-                  width={1200}
-                  height={896}
-                  sizes="(max-width: 640px) 100vw, 24vw"
-                  priority
-                />
-              </div>
-
-              <div className="hero-orbital-seal geo-float-loop" aria-hidden="true">
-                <svg
-                  className="scroll-rotate"
-                  viewBox="0 0 100 100"
-                  fill="none"
-                  style={{ position: 'absolute', inset: '5px', width: 'calc(100% - 10px)', height: 'calc(100% - 10px)', opacity: 0.55 }}
-                >
-                  <circle cx="50" cy="50" r="46" stroke="#7ED4D8" strokeWidth="1" strokeDasharray="3 4" />
-                </svg>
-                <span>
-                  FLY HIGH
-                  <br />
-                  EST. 2018
-                </span>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* VERIFIED INSTITUTIONAL CREDENTIAL RIBBON */}
-        <div className="hero-credential-ribbon" aria-label="Verified Institutional Credentials">
-          <div className="editorial-marquee">
-            <div className="editorial-marquee-track">
-              {CREDENTIAL_MARQUEE_ITEMS.map((item) => (
-                <span className="editorial-marquee-item" key={item}>
-                  <span className="hero-credential-dot" aria-hidden="true" />
-                  <span>{item}</span>
-                </span>
-              ))}
-              {CREDENTIAL_MARQUEE_ITEMS.map((item) => (
-                <span
-                  className="editorial-marquee-item is-marquee-dup"
-                  key={`dup-${item}`}
-                  aria-hidden="true"
-                >
-                  <span className="hero-credential-dot" />
-                  <span>{item}</span>
-                </span>
-              ))}
-            </div>
-          </div>
-        </div>
-
-        {/* 2. INSTITUTIONAL SNAPSHOT & THREE CORE PILLARS */}
-        <section className="section band-navy" aria-labelledby="highlights-title">
-          <div className="container">
-            <SectionHeader
-              eyebrow="Institutional Snapshot"
-              headingId="highlights-title"
-              segments={['Standards Built on ', { text: 'Purpose.', em: true }]}
-              lead="Verified institutional foundations combining Madurai Kamaraj University affiliation with ISO 9001:2015 quality discipline."
-            />
-
-            <div className="navy-dashboard" aria-label="Verified Institutional Overview">
-              <div className="navy-dashboard-grid">
-                {HOME_DASHBOARD_METRICS.map((item) => (
-                  <div className="navy-dash-cell" key={item.id}>
-                    <div className="navy-dash-val">
-                      {item.countTarget ? (
-                        <span className="count-up" data-target={item.countTarget}>
-                          {item.displayValue}
+        {/* SECTION 2 — INSTITUTIONAL HIGHLIGHTS STRIP */}
+        <section
+          className="highlights-strip-section"
+          aria-label="Verified Institutional Highlights"
+        >
+          <div className="highlights-strip-mask">
+            <div className="container">
+              <div className="highlights-strip-grid">
+                {INSTITUTIONAL_HIGHLIGHTS.map((item, idx) => (
+                  <Fragment key={item.id}>
+                    <div className="highlight-strip-item" data-highlight={item.id}>
+                      <div className="highlight-strip-main">
+                        <span className="highlight-strip-icon" aria-hidden="true">
+                          {item.id === 'coed' && <span className="hi-users-ring" />}
+                          <HighlightIcon id={item.id} />
                         </span>
-                      ) : (
-                        item.displayValue
-                      )}
+                        <div className="highlight-strip-copy">
+                          <div className="highlight-strip-val">
+                            {item.isYear ? (
+                              <>
+                                {item.prefix}
+                                <span className="hi-year-badge">
+                                  <span className="hi-year-count" data-target="2018">
+                                    2018
+                                  </span>
+                                </span>
+                              </>
+                            ) : (
+                              item.val
+                            )}
+                          </div>
+                          <div className="highlight-strip-label">{item.label}</div>
+                        </div>
+                      </div>
+                      <span className="highlight-accent-rule" aria-hidden="true" />
                     </div>
-                    <span className="navy-dash-rule" aria-hidden="true" />
-                    <div className="navy-dash-label">{item.label}</div>
-                    <div className="navy-dash-sub">{item.sub}</div>
-                  </div>
+                    {idx < INSTITUTIONAL_HIGHLIGHTS.length - 1 && (
+                      <span className="highlight-sep-line" aria-hidden="true" />
+                    )}
+                  </Fragment>
                 ))}
               </div>
             </div>
+          </div>
+        </section>
 
-            <div className="feature-grid-3 home-pillars-grid">
-              {HOME_FEATURES.map((feat) => (
-                <div className="home-pillar-item" key={feat.id}>
-                  <TiltCard className="feature-card" glowColor="rgba(255, 255, 255, 0.14)">
-                    <div>
-                      <div className="feature-card-head">
-                        <span className="feature-icon-box">
-                          <FeatureIcon type={feat.icon} />
-                        </span>
-                        <span className="feature-card-num">{feat.num}</span>
-                      </div>
-                      <h3 className="feature-card-title">{feat.title}</h3>
-                      <p className="lead-copy" style={{ fontSize: '0.93rem' }}>
-                        {feat.copy}
-                      </p>
+        {/* SECTION 3 — ACADEMIC PROGRAMMES (6 EXISTING PROGRAMMES) */}
+        <section className="section band-neutral" aria-labelledby="academics-preview-title">
+          <div className="container">
+            <div className="section-head-centered">
+              <div className="eyebrow">
+                <span className="eyebrow-bar" aria-hidden="true" />
+                <span>Our Academic Programmes</span>
+              </div>
+              <h2 id="academics-preview-title" className="editorial-h2" data-scroll-split>
+                <SplitText
+                  mode="words"
+                  segments={['Explore Our ', { text: 'Programmes', em: true }]}
+                />
+              </h2>
+              <p className="lead-copy reveal-up">
+                Undergraduate (B.A., B.Sc., B.Com.) and Postgraduate (M.A., M.Sc., M.Com.) degree
+                frameworks affiliated to Madurai Kamaraj University across Arts, Science, and
+                Commerce.
+              </p>
+            </div>
+
+            <div className="home-course-grid">
+              {DEGREE_PROGRAMMES.map((prog) => {
+                const photo = ACADEMICS_PHOTOS[prog.photoIndex];
+                return (
+                  <article key={prog.id} className="home-course-card">
+                    <div className="home-course-media">
+                      <OptimizedImage
+                        name={photo.name}
+                        alt={photo.alt}
+                        width={photo.width}
+                        height={photo.height}
+                        sizes="(max-width: 640px) 100vw, (max-width: 960px) 50vw, 31vw"
+                      />
                     </div>
+                    <div className="home-course-body">
+                      <div>
+                        <span className="home-course-badge">{prog.badge}</span>
+                        <h3 className="home-course-title">{prog.title}</h3>
+                        <p className="home-course-desc">{prog.desc}</p>
+                      </div>
 
-                    <Link to={feat.to} className="editorial-link" style={{ color: '#FFFFFF' }}>
-                      <span>{feat.cta}</span>
-                      <ArrowUpRight size={15} strokeWidth={2} aria-hidden="true" />
-                    </Link>
-                  </TiltCard>
-                </div>
-              ))}
+                      <Link
+                        to={`/departments/${prog.departmentSlug}`}
+                        className="editorial-link home-course-cta"
+                      >
+                        <span>Learn More</span>
+                        <ArrowRight size={14} strokeWidth={2} aria-hidden="true" />
+                      </Link>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+
+            <div
+              style={{
+                textAlign: 'center',
+                marginTop: '34px',
+                display: 'flex',
+                flexWrap: 'wrap',
+                justifyContent: 'center',
+                gap: '12px',
+              }}
+            >
+              <Link to="/academics" className="btn btn-primary">
+                <span>View All Programmes</span>
+                <ArrowRight size={16} strokeWidth={2} aria-hidden="true" />
+              </Link>
             </div>
           </div>
         </section>
 
-        {/* 3. ACADEMIC PROGRAMMES INTERACTIVE FILTER */}
-        <section className="section band-surface" aria-labelledby="academics-preview-title">
+        {/* SECTION 4 — EXPLORE DEPARTMENTS */}
+        <section className="section band-surface home-depts-section" aria-labelledby="depts-home-title">
           <div className="container">
             <SectionHeader
-              eyebrow="Academic Programmes"
-              headingId="academics-preview-title"
-              segments={['UG & PG ', { text: 'Pathways.', em: true }]}
-              lead="B.A., B.Sc., B.Com., M.A., M.Sc., and M.Com. degree frameworks across 14 courses (subject breakdown confirmed by College Office)."
+              eyebrow="Academic Units & Skill Cells"
+              headingId="depts-home-title"
+              segments={['Explore ', { text: 'Departments.', em: true }]}
+              lead="Core academic streams under Madurai Kamaraj University alongside our Competitive Examination Cell and Vocational Skill Development Centre."
               rightSlot={
-                <div style={{ marginTop: '18px', display: 'flex', flexWrap: 'wrap', gap: '12px' }}>
-                  <Link to="/academics" className="btn btn-primary">
-                    <span>Full Programme Explorer</span>
-                    <ArrowRight size={16} strokeWidth={2} />
-                  </Link>
+                <div style={{ marginTop: '16px' }}>
                   <Link to="/departments" className="btn btn-outline">
-                    <span>Departments</span>
+                    <span>Department Directory</span>
+                    <ArrowRight size={16} strokeWidth={2} aria-hidden="true" />
                   </Link>
                 </div>
               }
             />
 
-            <div className="home-prog-toolbar">
-              <div className="home-prog-pills" role="tablist" aria-label="Filter academic streams">
-                {STREAM_TABS.map((tab) => {
-                  const isActive = selectedStream === tab.key;
-                  return (
-                    <button
-                      key={tab.key}
-                      type="button"
-                      role="tab"
-                      aria-selected={isActive}
-                      className={`home-prog-pill${isActive ? ' is-active' : ''}`}
-                      onClick={() => setSelectedStream(tab.key)}
-                    >
-                      {isActive && (
-                        <motion.span
-                          layoutId="homeStreamActivePill"
-                          className="home-prog-pill-bg"
-                          transition={{ type: 'spring', stiffness: 420, damping: 34 }}
-                          aria-hidden="true"
-                        />
-                      )}
-                      <span className="home-prog-pill-label">{tab.label}</span>
-                    </button>
-                  );
-                })}
-              </div>
-
-              <span style={{ fontFamily: 'var(--font-ui)', fontSize: '0.78rem', color: 'var(--neutral-muted)' }}>
-                Showing {visibleProgrammes.length} degree frameworks
-              </span>
-            </div>
-
-            <div className="home-prog-stage">
-              <CinematicCarousel
-                key={selectedStream}
-                items={visibleProgrammes}
-                desktopCols={visibleProgrammes.length <= 2 ? 2 : 3}
-                ariaLabel="Academic Degree Frameworks Carousel"
-                renderItem={(prog) => {
-                  const photo = ACADEMICS_PHOTOS[prog.photoIndex];
-                  return (
-                    <TiltCard className="home-course-card" maxTilt={4}>
-                      <div className="home-course-media">
-                        <OptimizedImage
-                          name={photo.name}
-                          alt={photo.alt}
-                          width={photo.width}
-                          height={photo.height}
-                          sizes="(max-width: 640px) 86vw, (max-width: 1024px) 46vw, 30vw"
-                        />
-                      </div>
-                      <div className="home-course-body">
-                        <div>
-                          <span className="home-course-badge">{prog.badge}</span>
-                          <h3
-                            style={{
-                              fontFamily: 'var(--font-display)',
-                              fontSize: '1.42rem',
-                              marginTop: '10px',
-                              marginBottom: '6px',
-                            }}
-                          >
-                            {prog.title}
-                          </h3>
-                          <p style={{ fontSize: '0.9rem', color: 'var(--neutral-muted)', lineHeight: 1.62 }}>
-                            {prog.desc}
-                          </p>
-                          <div className="home-course-meta-line">{prog.duration}</div>
-                        </div>
-
-                        <Link to={`/departments/${prog.departmentSlug}`} className="editorial-link">
-                          <span>Department Stream</span>
-                          <ArrowUpRight size={14} strokeWidth={2} aria-hidden="true" />
-                        </Link>
-                      </div>
-                    </TiltCard>
-                  );
-                }}
-              />
-            </div>
-          </div>
-        </section>
-
-        {/* 4. ABOUT & MISSION SPREAD */}
-        <section className="section band-neutral" aria-labelledby="intro-title">
-          <div className="container about-spread-grid">
-            <div className="about-media-col">
+            <div className="home-depts-connector-wrap">
               <svg
-                className="about-svg-accent"
-                viewBox="0 0 120 120"
+                className="home-depts-connector-svg"
+                viewBox="0 0 1200 24"
                 fill="none"
+                preserveAspectRatio="none"
                 aria-hidden="true"
               >
-                <path
-                  className="svg-draw"
-                  d="M 108 14 C 52 14, 14 52, 14 108"
-                  stroke="#075B60"
-                  strokeWidth="2.5"
-                  strokeLinecap="round"
+                <line
+                  className="home-dept-line-draw"
+                  x1="40"
+                  y1="12"
+                  x2="1160"
+                  y2="12"
+                  stroke="currentColor"
+                  strokeWidth="1.6"
+                  strokeDasharray="6 6"
                 />
               </svg>
-              <div className="photo-frame img-mask-reveal" style={{ aspectRatio: '5 / 4.5' }}>
-                <OptimizedImage
-                  name="about-campus"
-                  alt="Male and female students reading inside Noble College academic hall"
-                  className="parallax-slow"
-                  width={896}
-                  height={1200}
-                  sizes="(max-width: 960px) 100vw, 45vw"
-                />
-              </div>
-              <blockquote className="about-quote-overlap parallax-fast circular-reveal">
-                <p>
-                  “To impart higher education to rural students with value added education and to
-                  make them intellectual, self reliant and socially responsible human beings.”
-                </p>
-              </blockquote>
             </div>
 
-            <div className="about-narrative-col">
+            <div className="home-depts-grid">
+              {DEPARTMENTS_DATA.map((dept) => (
+                <article className="home-dept-card" key={dept.slug}>
+                  <div className="home-dept-media">
+                    <OptimizedImage
+                      name={dept.image}
+                      alt={dept.name}
+                      width={dept.imageWidth}
+                      height={dept.imageHeight}
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 20vw"
+                    />
+                  </div>
+                  <div className="home-dept-body">
+                    <div>
+                      <span className="home-dept-code">
+                        {dept.code} &bull; {dept.category}
+                      </span>
+                      <h3 className="home-dept-title">{dept.shortName}</h3>
+                      <p className="home-dept-summary">{dept.summary}</p>
+                    </div>
+                    <Link to={`/departments/${dept.slug}`} className="editorial-link home-dept-link">
+                      <span>Explore Unit</span>
+                      <ArrowRight size={14} strokeWidth={2} aria-hidden="true" />
+                    </Link>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* SECTION 5 — WHY CHOOSE US (CINEMATIC SPLIT-SCREEN STORYTELLING) */}
+        <section className="section band-neutral why-choose-section" aria-labelledby="why-choose-title">
+          <div className="container why-choose-grid">
+            <div className="why-choose-media-wrap">
+              <div className="why-choose-media">
+                <OptimizedImage
+                  name="infrastructure-hall"
+                  alt="ICT-enabled lecture and seminar hall at Noble College"
+                  className="why-choose-img"
+                  width={1376}
+                  height={768}
+                  sizes="(max-width: 960px) 100vw, 48vw"
+                />
+              </div>
+            </div>
+
+            <div className="why-choose-content">
               <div className="eyebrow">
                 <span className="eyebrow-bar" aria-hidden="true" />
-                <span>Our Mission &amp; Rural Empowerment</span>
+                <span>Why Choose Us</span>
               </div>
-              <h2 id="intro-title" className="editorial-h2" data-scroll-split>
+              <h2 id="why-choose-title" className="editorial-h2" data-scroll-split>
                 <SplitText
                   mode="words"
-                  segments={['A Place to Learn. A Place to ', { text: 'Become.', em: true }]}
+                  segments={["We Don't Just Educate, We ", { text: 'Build Futures.', em: true }]}
                 />
               </h2>
-              <p className="lead-copy reveal-up" style={{ marginTop: '18px' }}>
-                Guided by our Vision—“To enlighten young minds towards employability and to achieve
-                holistic development”—we pair university education with free coaching and vocational
-                self-reliance.
+              <p className="lead-copy why-choose-para">
+                <SplitText
+                  mode="lines"
+                  highlightUnderline={false}
+                  segments={[
+                    'Established in 2018 at Palavanatham, Aruppukottai, Noble College unites Madurai Kamaraj University standards and ISO 9001:2015 certified discipline with attentive mentorship and practical career readiness.',
+                  ]}
+                />
               </p>
 
-              <div className="pillars-2col about-pillars-wrap">
-                <div className="pillar-chip about-pillar-chip">
-                  <div className="pillar-kicker">Free Career Coaching</div>
-                  <div style={{ fontWeight: 700, fontSize: '0.92rem' }}>
-                    TNPSC, RRB, Banking, UPSC &amp; SSC
-                  </div>
-                </div>
-                <div className="pillar-chip about-pillar-chip">
-                  <div className="pillar-kicker">Vocational Skills</div>
-                  <div style={{ fontWeight: 700, fontSize: '0.92rem' }}>
-                    Typewriting, Tailoring &amp; Aari Work
-                  </div>
-                </div>
-              </div>
+              <ul className="why-strengths-list">
+                {WHY_CHOOSE_BENEFITS.map((item) => (
+                  <li className="why-strength-item" key={item.title}>
+                    <span className="why-check-circle" aria-hidden="true">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+                        <path className="why-check-draw" d="M20 6L9 17l-5-5" />
+                      </svg>
+                    </span>
+                    <div>
+                      <strong className="why-strength-title">{item.title}:</strong>{' '}
+                      <span className="why-strength-detail">{item.detail}</span>
+                    </div>
+                  </li>
+                ))}
+              </ul>
 
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px' }}>
+              <div className="why-choose-cta">
                 <MagneticButton>
                   <Link to="/about" className="btn btn-primary">
-                    <span>About Us &amp; Governance</span>
-                    <ArrowRight size={16} strokeWidth={2} />
+                    <span>Know More About Us</span>
+                    <ArrowRight size={16} strokeWidth={2} aria-hidden="true" />
                   </Link>
                 </MagneticButton>
-                <Link to="/downloads" className="btn btn-outline">
-                  <span>Downloads &amp; Policies</span>
-                </Link>
               </div>
             </div>
           </div>
         </section>
 
-        {/* 5. CAMPUS EXPERIENCE — 3-STAGE SCROLLFANSHOWCASE */}
-        <ScrollFanShowcase
-          cards={HOME_GALLERY_ITEMS}
-          eyebrow="Campus & Infrastructure"
-          stage1Segments={['Spaces Built for ', { text: 'Discovery.', em: true }]}
-          storyTitle="Built for Focused Learning"
-          storyCopy="From ICT-enabled classrooms, science laboratories, and quiet reading rooms to collaborative co-educational peer spaces."
-          orbitalTitle="FLY HIGH Since 2018"
-          orbitalSubtitle="Palavanatham • MKU Affiliated • ISO 9001:2015 Certified"
-          surfaceClass="band-teal"
-          actions={[
-            { label: 'Facilities & Library', to: '/infrastructure', variant: 'light' },
-            { label: 'Campus Life', to: '/campus-life', variant: 'outline-brand' },
-          ]}
-        />
+        {/* SECTION 6 — STUDENT ACTIVITIES & CAMPUS LIFE (ORGANIC SVG JOURNEY) */}
+        <HomeActivitiesJourney />
 
-        {/* 6. WHY CHOOSE NOBLE COLLEGE */}
-        <section className="section band-neutral" aria-labelledby="why-title">
-          <div className="container why-split">
-            <div className="why-sticky">
-              <div className="eyebrow">
-                <span className="eyebrow-bar" aria-hidden="true" />
-                <span>Institutional Strengths</span>
+        {/* SECTION 7 — ACHIEVEMENTS & STUDENT EXPERIENCES */}
+        <section className="section band-surface home-ach-section" aria-labelledby="honours-preview-title">
+          <div className="container">
+            <SectionHeader
+              eyebrow="Achievements & Student Experiences"
+              headingId="honours-preview-title"
+              segments={['Academic Distinction & ', { text: 'Campus Growth.', em: true }]}
+              lead="Verified institutional benchmarks, Madurai Kamaraj University rank-holder archives, student research projects, conferences, and MoUs."
+              rightSlot={
+                <div style={{ marginTop: '16px' }}>
+                  <Link to="/research-achievements" className="btn btn-primary">
+                    <span>Research &amp; Achievements</span>
+                    <ArrowRight size={16} strokeWidth={2} aria-hidden="true" />
+                  </Link>
+                </div>
+              }
+            />
+
+            <div className="home-ach-layout">
+              <div className="home-ach-photo-col">
+                <div className="home-ach-photo-frame">
+                  <OptimizedImage
+                    name="about-campus"
+                    alt="Male and female students studying inside Noble College sunlit reading hall"
+                    className="home-ach-photo-img"
+                    width={896}
+                    height={1200}
+                    sizes="(max-width: 960px) 100vw, 42vw"
+                  />
+                </div>
               </div>
-              <h2 id="why-title" className="editorial-h2" data-scroll-split>
-                <SplitText
-                  mode="words"
-                  segments={['Education Designed for ', { text: 'Self-Reliance.', em: true }]}
-                />
-              </h2>
-              <p className="lead-copy reveal-up" style={{ marginTop: '16px', marginBottom: '24px' }}>
-                Core facilities, qualified educators, competitive exam readiness, and scholarship
-                support integrated into student life.
-              </p>
 
-              <MagneticButton>
-                <Link to="/about#strengths" className="btn btn-primary">
-                  <span>All 10 Strengths</span>
-                  <ArrowRight size={16} strokeWidth={2} />
-                </Link>
-              </MagneticButton>
-            </div>
-
-            <div className="why-ledger-wrap">
-              <div className="why-progress-track" aria-hidden="true">
-                <div className="why-progress-fill" />
-              </div>
-              <div className="stagger-list">
-                {keyStrengths.map((item) => (
-                  <div className="why-row stagger-row" key={item.num}>
-                    <span className="why-num">{item.num}</span>
+              <div className="ach-exp-grid">
+                {ACHIEVEMENT_PILLARS.map((pillar) => (
+                  <article className="ach-exp-card" key={pillar.idx}>
+                    <span className="ach-exp-num">{pillar.idx}</span>
                     <div>
-                      <h3
-                        style={{
-                          fontFamily: 'var(--font-display)',
-                          fontSize: '1.3rem',
-                          marginBottom: '4px',
-                        }}
-                      >
-                        {item.title}
-                      </h3>
-                      <p style={{ fontSize: '0.92rem', color: 'var(--neutral-muted)', lineHeight: 1.62 }}>
-                        {item.copy}
-                      </p>
+                      <h3 className="ach-exp-title">{pillar.title}</h3>
+                      <p className="ach-exp-copy">{pillar.copy}</p>
+                      <Link to="/research-achievements" className="editorial-link ach-exp-link">
+                        <span>View Archive</span>
+                        <ArrowRight size={13} strokeWidth={2} aria-hidden="true" />
+                      </Link>
                     </div>
-                    <ArrowUpRight size={18} strokeWidth={1.8} aria-hidden="true" style={{ opacity: 0.55 }} />
-                  </div>
+                  </article>
                 ))}
               </div>
             </div>
           </div>
         </section>
 
-        {/* 7. TRANSPARENCY & STATUTORY PORTALS */}
-        <section className="section band-surface" aria-labelledby="stewardship-title">
-          <div className="container">
-            <div className="stewardship-card">
-              <div className="stewardship-left">
-                <div className="eyebrow">
-                  <span className="eyebrow-bar" aria-hidden="true" />
-                  <span>Governance &amp; Disclosures</span>
-                </div>
-                <h2 id="stewardship-title" className="editorial-h2" data-scroll-split>
-                  <SplitText
-                    mode="words"
-                    segments={['Verified Facts & ', { text: 'Transparency.', em: true }]}
-                  />
-                </h2>
-                <p className="lead-copy" style={{ marginTop: '14px' }}>
-                  We publish verified facts openly and flag leadership conflicts, pending course
-                  lists, statutory committees, and NIRF/NCTC/DDE portals until confirmed by office.
-                </p>
-              </div>
-
-              <div className="stewardship-right" style={{ display: 'grid', gap: '16px' }}>
-                <div className="stewardship-badges-row">
-                  <StatusBadge status={VERIFICATION_STATUS.VERIFIED} customLabel="MKU & ISO 9001:2015" />
-                  <StatusBadge status={VERIFICATION_STATUS.NEEDS_CONFIRMATION} />
-                </div>
-                <p style={{ color: 'var(--neutral-muted)', lineHeight: 1.68, fontSize: '0.94rem' }}>
-                  Inspect our leadership verification records, Statutory &amp; Welfare Committees
-                  directory, and the complete 17-point institutional audit ledger.
-                </p>
-                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px' }}>
-                  <Link to="/research-achievements#committees" className="btn btn-primary">
-                    <span>Disclosures &amp; Committees</span>
-                    <ArrowRight size={16} strokeWidth={2} />
-                  </Link>
-                  <Link to="/research-achievements#verification-register" className="btn btn-outline">
-                    <span>Verification Register</span>
-                  </Link>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* 8. LATEST NOTICES & EVENTS */}
-        <section className="section band-neutral" aria-labelledby="news-home-title">
+        {/* SECTION 8 — NEWS & EVENTS */}
+        <section className="section band-neutral home-news-section" aria-labelledby="news-home-title">
           <div className="container">
             <SectionHeader
               eyebrow="Notices & Bulletin"
               headingId="news-home-title"
-              segments={['Campus ', { text: 'Announcements.', em: true }]}
-              lead="Verified institutional dispatches and calendar status updates."
+              segments={['News & ', { text: 'Events.', em: true }]}
+              lead="Verified institutional announcements covering UG & PG admission enquiries, free competitive coaching, and vocational skill workshops."
               rightSlot={
-                <div style={{ marginTop: '18px' }}>
-                  <Link to="/news-events" className="btn btn-primary">
+                <div style={{ marginTop: '16px' }}>
+                  <Link to="/news-events" className="btn btn-outline">
                     <span>All News &amp; Events</span>
-                    <ArrowRight size={16} strokeWidth={2} />
+                    <ArrowRight size={16} strokeWidth={2} aria-hidden="true" />
                   </Link>
                 </div>
               }
             />
 
             <div className="home-news-grid">
-              {NEWS_EVENTS_ITEMS.slice(0, 3).map((item) => (
+              {homeNewsItems.map((item) => (
                 <Link to={`/news-events/${item.slug}`} className="home-news-card" key={item.slug}>
                   <div className="home-news-media">
-                    <span className="home-news-category-pill">{item.categoryLabel}</span>
                     <OptimizedImage
                       name={item.image}
                       alt={item.title}
                       width={item.imageWidth}
                       height={item.imageHeight}
-                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 32vw"
+                      sizes="(max-width: 640px) 100vw, (max-width: 960px) 50vw, 31vw"
                     />
                   </div>
-
                   <div className="home-news-body">
                     <div>
                       <div className="home-news-meta-top">
                         <span className="home-news-date">{item.dateLabel}</span>
-                        <StatusBadge status={item.status} />
+                        <span className="home-news-badge">
+                          <StatusBadge status={item.status} />
+                        </span>
                       </div>
-                      <h3
-                        style={{
-                          fontFamily: 'var(--font-display)',
-                          fontSize: 'clamp(1.18rem, 1.55vw, 1.38rem)',
-                          lineHeight: 1.25,
-                          marginTop: '12px',
-                          marginBottom: '8px',
-                        }}
-                      >
-                        {item.title}
-                      </h3>
-                      <p style={{ fontSize: '0.89rem', color: 'var(--neutral-muted)', lineHeight: 1.6 }}>
-                        {item.excerpt}
-                      </p>
+                      <h3 className="home-news-title">{item.title}</h3>
+                      <p className="home-news-excerpt">{item.excerpt}</p>
                     </div>
-
-                    <span className="editorial-link" style={{ alignSelf: 'flex-start' }}>
+                    <span className="editorial-link home-news-cta">
                       <span>Read Notice</span>
                       <ArrowRight size={14} strokeWidth={2} aria-hidden="true" />
                     </span>
@@ -660,12 +614,19 @@ export default function Home() {
           </div>
         </section>
 
-        {/* 9. ADMISSION CTA */}
+        {/* SECTION 9 — ADMISSIONS CTA */}
         <section className="section band-navy final-cta-section" aria-labelledby="cta-preview-title">
-          <LiquidMorphBackdrop variant="hero-navy" />
-          <div className="final-cta-glow" aria-hidden="true" />
-          <div className="final-cta-geo-left" aria-hidden="true" />
-          <div className="final-cta-geo-right" aria-hidden="true" />
+          <div className="final-cta-bg" aria-hidden="true">
+            <OptimizedImage
+              name="hero-campus"
+              alt=""
+              className="final-cta-bg-img"
+              width={1376}
+              height={768}
+              sizes="100vw"
+            />
+          </div>
+          <div className="final-cta-overlay-wipe" aria-hidden="true" />
 
           <div
             className="container"
@@ -678,12 +639,11 @@ export default function Home() {
             <h2 id="cta-preview-title" className="editorial-h2" data-scroll-split>
               <SplitText
                 mode="words"
-                segments={['Ready to Begin Your Noble ', { text: 'Journey?', em: true }]}
+                segments={['Begin Your Journey at ', { text: 'Noble College.', em: true }]}
               />
             </h2>
-            <p className="lead-copy reveal-up" style={{ margin: '16px auto 28px' }}>
-              Prepare your admission enquiry online or visit our Palavanatham campus office Monday
-              to Saturday (9:30 AM – 3:30 PM).
+            <p className="lead-copy final-cta-desc" style={{ margin: '14px auto 28px' }}>
+              Explore academic opportunities and take the next step towards your future.
             </p>
             <div
               style={{
@@ -691,29 +651,30 @@ export default function Home() {
                 flexWrap: 'wrap',
                 justifyContent: 'center',
                 gap: '14px',
-                marginBottom: '24px',
+                marginBottom: '22px',
               }}
             >
-              <div className="cta-action-item">
+              <div className="cta-action-primary">
                 <MagneticButton>
-                  <Link to="/apply" className="btn btn-teal">
+                  <Link to="/apply" className="btn btn-light">
                     <span>Apply Now</span>
                     <span className="btn-arrow" aria-hidden="true">
-                      <ArrowRight size={17} strokeWidth={2} />
+                      <ArrowRight size={16} strokeWidth={2} />
                     </span>
                   </Link>
                 </MagneticButton>
               </div>
-              <div className="cta-action-item">
+              <div className="cta-action-secondary">
                 <MagneticButton>
-                  <Link to="/admissions" className="btn btn-light">
-                    <span>Admissions &amp; Scholarships</span>
+                  <Link to="/contact" className="btn btn-outline-brand">
+                    <span>Contact Admissions</span>
                   </Link>
                 </MagneticButton>
               </div>
-              <div className="cta-action-item">
+              <div className="cta-action-secondary">
                 <a href={`tel:${COLLEGE_INFO.phones[0].tel}`} className="btn btn-outline-brand">
-                  <span>Call {COLLEGE_INFO.phones[0].display}</span>
+                  <Phone size={15} aria-hidden="true" />
+                  <span>{COLLEGE_INFO.phones[0].display}</span>
                 </a>
               </div>
             </div>
@@ -721,13 +682,10 @@ export default function Home() {
               style={{
                 fontFamily: 'var(--font-ui)',
                 fontSize: '0.84rem',
-                color: 'rgba(255,255,255,0.85)',
+                color: 'rgba(255,255,255,0.88)',
               }}
             >
-              {COLLEGE_INFO.addressShort} &bull;{' '}
-              <a href={`mailto:${COLLEGE_INFO.email}`} style={{ textDecoration: 'underline' }}>
-                {COLLEGE_INFO.email}
-              </a>
+              {COLLEGE_INFO.addressFull} &bull; {COLLEGE_INFO.hours}
             </p>
           </div>
         </section>

@@ -578,7 +578,7 @@ export default function ApplyNow() {
                       marginTop: '24px',
                       padding: '22px',
                       borderRadius: '18px',
-                      backgroundColor: 'var(--brand-teal)',
+                      backgroundColor: 'var(--brand-primary)',
                       color: '#FFFFFF',
                       display: 'grid',
                       gap: '12px',

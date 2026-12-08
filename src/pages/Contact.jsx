@@ -214,7 +214,7 @@ export default function Contact() {
                   <path
                     className="ce-hero-svg-path"
                     d="M2 4 C 72 1, 185 7, 278 4"
-                    stroke="#7ED4D8"
+                    stroke="#F7D9DE"
                     strokeWidth="2"
                     strokeLinecap="round"
                   />
@@ -739,10 +739,10 @@ export default function Contact() {
               <aside className="ce-location-card">
                 <div className="ce-location-thumb">
                   <OptimizedImage
-                    name="hero-campus"
-                    alt="Main facade of Noble College at Palavanatham, Aruppukottai"
-                    width={1376}
-                    height={768}
+                    name="campus-entrance-gate"
+                    alt="Main entrance gate and tree-lined campus approach at Noble College, Palavanatham, Aruppukottai"
+                    width={1408}
+                    height={1056}
                     sizes="(max-width: 960px) 84vw, 28vw"
                   />
                 </div>
@@ -882,7 +882,7 @@ export default function Contact() {
                 <path
                   className="ce-closing-svg-path"
                   d="M2 5 Q 118 1 238 5"
-                  stroke="#7ED4D8"
+                  stroke="#F7D9DE"
                   strokeWidth="2"
                   strokeLinecap="round"
                 />

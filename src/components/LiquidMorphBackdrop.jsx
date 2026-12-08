@@ -1,7 +1,6 @@
 /**
  * Organic liquid blob morphing ambient layer using GPU border-radius keyframes
- * strictly in Navy (#0B1D46) & Dark Teal (#075B60 / #7ED4D8). Pauses seamlessly
- * under `prefers-reduced-motion`.
+ * in Maroon (#850018 / #56000F) & White. Pauses seamlessly under `prefers-reduced-motion`.
  */
 export default function LiquidMorphBackdrop({
   variant = 'hero-teal',

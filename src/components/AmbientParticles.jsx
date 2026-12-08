@@ -58,14 +58,14 @@ export default function AmbientParticles({
     );
     io.observe(canvas);
 
-    let strokeRgb = tone === 'dark-ink' ? '11, 29, 70' : '126, 212, 216';
-    let dotRgb = tone === 'dark-ink' ? '7, 91, 96' : '255, 255, 255';
+    let strokeRgb = tone === 'dark-ink' ? '133, 0, 24' : '255, 255, 255';
+    let dotRgb = tone === 'dark-ink' ? '86, 0, 15' : '255, 255, 255';
 
     const syncThemeColors = () => {
       if (tone !== 'adaptive') return;
       const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-      strokeRgb = isDark ? '126, 212, 216' : '7, 91, 96';
-      dotRgb = isDark ? '255, 255, 255' : '11, 29, 70';
+      strokeRgb = isDark ? '247, 217, 222' : '133, 0, 24';
+      dotRgb = isDark ? '255, 255, 255' : '86, 0, 15';
     };
     syncThemeColors();
 

@@ -27,7 +27,7 @@ export default function StudentLife() {
   return (
     <PageTransition>
       <div ref={pageRef}>
-        {/* Page Hero (Navy Brand Band with Burgundy Diagonal) */}
+        {/* Page Hero (Maroon Brand Band) */}
         <section className="page-hero band-navy" aria-labelledby="sl-page-title">
           <div className="page-hero-geo" aria-hidden="true">
             <div
@@ -38,7 +38,7 @@ export default function StudentLife() {
                 top: 0,
                 width: '45%',
                 height: '100%',
-                background: 'linear-gradient(155deg, rgba(112, 36, 59, 0.55), rgba(7, 91, 96, 0.35))',
+                background: 'linear-gradient(155deg, rgba(86, 0, 15, 0.55), rgba(255, 255, 255, 0.14))',
                 clipPath: 'polygon(18% 0, 100% 0, 100% 100%, 0 85%)',
               }}
             />
@@ -112,8 +112,8 @@ export default function StudentLife() {
           </div>
         </section>
 
-        {/* Horizontal Scroll Timeline (Royal Burgundy Brand Band) */}
-        <section className="section band-burgundy" aria-labelledby="sl-timeline-title">
+        {/* Horizontal Scroll Timeline */}
+        <section className="section band-navy" aria-labelledby="sl-timeline-title">
           <div className="container" style={{ marginBottom: '32px' }}>
             <div className="eyebrow">
               <span className="eyebrow-bar" aria-hidden="true" />

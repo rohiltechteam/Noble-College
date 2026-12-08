@@ -787,7 +787,7 @@ export default function OrganicInitiativesTrail({
             <defs>
               <linearGradient id="organicStrokeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
                 <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.96" />
-                <stop offset="48%" stopColor="#7ED4D8" stopOpacity="0.96" />
+                <stop offset="48%" stopColor="#F7D9DE" stopOpacity="0.96" />
                 <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0.94" />
               </linearGradient>
               <filter id="organicGlowFilter" x="-20%" y="-20%" width="140%" height="140%">
@@ -795,18 +795,18 @@ export default function OrganicInitiativesTrail({
               </filter>
             </defs>
 
-            {/* Soft Teal Glow Halo Behind Main Curve */}
+            {/* Soft Blush-White Glow Halo Behind Main Curve */}
             <path
               ref={glowPathRef}
-              stroke="#7ED4D8"
-              strokeOpacity="0.34"
+              stroke="#FFFFFF"
+              strokeOpacity="0.28"
               strokeWidth="10"
               strokeLinecap="round"
               strokeLinejoin="round"
               filter="url(#organicGlowFilter)"
             />
 
-            {/* Crisp Primary Organic White-to-Teal Winding Line */}
+            {/* Crisp Primary Organic White Winding Line */}
             <path
               ref={mainPathRef}
               stroke="url(#organicStrokeGrad)"
@@ -824,8 +824,8 @@ export default function OrganicInitiativesTrail({
                 }}
                 className="organic-svg-node"
               >
-                <circle r="11" fill="rgba(126, 212, 216, 0.22)" />
-                <circle r="5" fill="#FFFFFF" stroke="#075B60" strokeWidth="2.5" />
+                <circle r="11" fill="rgba(255, 255, 255, 0.22)" />
+                <circle r="5" fill="#FFFFFF" stroke="#850018" strokeWidth="2.5" />
               </g>
             ))}
 
@@ -833,8 +833,8 @@ export default function OrganicInitiativesTrail({
             <circle
               ref={travelerRef}
               r="7.5"
-              fill="#7ED4D8"
-              stroke="#FFFFFF"
+              fill="#FFFFFF"
+              stroke="#850018"
               strokeWidth="2.5"
             />
           </svg>
